@@ -1,0 +1,203 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:I;src:url("file:///System/Library/Fonts/SFNS.ttf");font-weight:100 1000;}
+html,body{margin:0;background:transparent}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:I,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+/* ---- giao diện sáng, đơn giản ---- */
+.app{position:absolute;left:40px;top:200px;width:1000px;background:#F4F6FA;border-radius:40px;overflow:hidden;color:#0F172A;
+     box-shadow:0 40px 90px rgba(15,23,42,.38),0 0 0 2px rgba(255,255,255,.55)}
+.hdr{position:absolute;left:0;top:0;right:0;height:104px;display:flex;align-items:center;gap:18px;padding:0 34px;background:#fff;border-bottom:1px solid #E5E7EB}
+.logo{width:56px;height:56px;border-radius:16px;background:#2563EB;color:#fff;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center}
+.ht{font-size:32px;font-weight:700;letter-spacing:-.4px}
+.tab{margin-left:auto;font-size:24px;font-weight:700;color:#1D4ED8;background:#EAF1FF;padding:8px 18px;border-radius:999px}
+.card{position:absolute;background:#fff;border-radius:26px;box-shadow:0 2px 0 rgba(15,23,42,.03),0 10px 26px rgba(15,23,42,.07);border:1px solid #E6EAF1;box-sizing:border-box}
+.ttl{font-size:34px;font-weight:700;letter-spacing:-.5px}
+.sub{font-size:25px;font-weight:500;color:#64748B;margin-top:4px}
+.btn{position:absolute;background:#2563EB;color:#fff;font-size:30px;font-weight:700;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;box-shadow:0 10px 22px rgba(37,99,235,.28)}
+.btn.off{background:#CBD5E1;box-shadow:none}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:23px;font-weight:700;padding:7px 15px;border-radius:999px;white-space:nowrap}
+.g{background:#DCFCE7;color:#15803D}.o{background:#FFEDD5;color:#C2410C}.b{background:#DBEAFE;color:#1D4ED8}.n{background:#F1F5F9;color:#64748B}.p{background:#F3E8FF;color:#7E22CE}
+.ic{width:80px;height:80px;border-radius:22px;background:#EAF1FF;display:flex;align-items:center;justify-content:center;flex:none;stroke:#2563EB}
+.row{display:flex;align-items:center;gap:22px;padding:0 28px;height:100%}
+.tg{width:104px;height:60px;border-radius:30px;background:#CBD5E1;position:relative;flex:none}
+.tg i{position:absolute;top:5px;left:5px;width:50px;height:50px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.toast{position:absolute;left:50%;background:#0F172A;color:#fff;font-size:28px;font-weight:600;padding:16px 30px;border-radius:999px;white-space:nowrap;
+       box-shadow:0 16px 36px rgba(0,0,0,.3);display:flex;align-items:center;gap:10px}
+.toast svg{stroke:#4ADE80}
+.slot{position:absolute;width:294px;height:290px;border-radius:24px;border:3px dashed #CBD5E1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:60px;color:#CBD5E1;background:#F8FAFC;overflow:hidden}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.seg{position:absolute;display:flex;background:#EEF2F7;border-radius:22px;padding:8px;box-sizing:border-box}
+.seg div{flex:1;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:#475569;position:relative;z-index:2}
+.sk{height:16px;border-radius:8px;background:#E2E8F0}
+#tap{position:absolute;left:0;top:0;width:72px;height:72px;border-radius:50%;background:rgba(15,23,42,.20);border:4px solid #fff;box-sizing:border-box;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;z-index:50}
+#ripple{position:absolute;left:0;top:0;width:72px;height:72px;border-radius:50%;border:4px solid rgba(37,99,235,.9);box-sizing:border-box;opacity:0;z-index:49}
+/* ---- lớp mẫu (chỉ để xem trước) ---- */
+.ntag{position:absolute;left:44px;top:112px;background:rgba(10,10,12,.6);font-size:24px;font-weight:600;padding:8px 18px 9px;border-radius:999px;color:#fff}
+.ntag b{color:#E8C547;font-weight:700}
+.nchip{position:absolute;right:44px;top:108px;font-size:23px;font-weight:600;padding:8px 18px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#5B4A00}
+.nm1{position:absolute;left:452px;bottom:340px;width:580px;display:flex;gap:16px;color:#fff}
+.nm1 .vb{width:6px;border-radius:3px;background:#E8C547;flex:none;margin:3px 0}
+.nm1 .lb{color:#E8C547;font-size:25px;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.nm1 .tt{font-weight:700;line-height:1.14;letter-spacing:-.6px;margin-top:6px;font-size:46px;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.nm1 .y{color:#E8C547}
+</style></head><body>
+<div id="mock"></div>
+<div id="stage"></div>
+<div id="ripple"></div><div id="tap"></div>
+<div id="capl"></div>
+<script>
+const P=new URLSearchParams(location.hash.slice(1)); const T=parseFloat(P.get('t')||'0'); const SC=P.get('s')||'1'; const MOCK=P.get('mock')==='1';
+const E=id=>document.getElementById(id), cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=p=>1-Math.pow(1-p,3), eio=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2, eb=p=>{const c=1.70158;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
+const IC={post:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3.5"/>',
+ image:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="M21 16l-5-5-8 8"/>',
+ chat:'<path d="M4 5.5h16v10.5H9.5L5 20v-4H4z"/>', users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.2 2.7-5.3 6-5.3s6 2.1 6 5.3"/><circle cx="17.2" cy="9" r="2.6"/><path d="M16.5 14.2c2.7.2 4.5 1.9 4.5 4.6"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', bulb:'<path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+ pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>', play:'<path d="M9 7l9 5-9 5z"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/>', send:'<path d="M4 12l16-8-6 16-2.5-6.5z"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+ spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>'};
+const ic=(n,s=44,c='currentColor')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const AX=40, AY=200;  // gốc toạ độ khung app trên màn hình
+function app(h,tab){return `<div class="app" style="height:${h}px"><div class="hdr"><div class="logo">P</div><div class="ht">Phòng Agent</div><div class="tab">${tab}</div></div>`}
+function pop(el,t,t0,din=.25,kind='pop'){ if(typeof el==='string') el=E(el); if(t<t0){el.style.opacity=0;return 0} const p=cl((t-t0)/din);
+  el.style.opacity=Math.min(1,eo(p)*1.4); el.style.transform= kind==='pop'?`scale(${Math.max(.01,eb(p))})`: kind==='up'?`translateY(${(1-eo(p))*40}px)`:`translateY(${(1-eo(p))*-30}px)`; return p}
+function chipSet(id,t,states){ // [[t0,cls,html],...]
+  let cur=states[0]; for(const s of states){ if(t>=s[0]) cur=s } const e=E(id); e.className='chip '+cur[1]; e.innerHTML=cur[2];
+  const d=t-cur[0]; e.style.transform= cur!==states[0]&&d<.3? `scale(${1+.18*Math.sin(cl(d/.3)*Math.PI)})`:'none' }
+function toggle(id,t,t0){const e=E(id); const q=eo(cl((t-t0)/.25)); e.style.background=q>0?`rgb(${203-166*q},${213-114*q},${225+10*q})`:'#CBD5E1'; e.firstChild.style.left=(5+44*q)+'px'}
+function tapper(t,taps){ const el=E('tap'), rp=E('ripple'); if(!taps.length){el.style.opacity=0;rp.style.opacity=0;return}
+  const first=taps[0][0]-.42, last=taps[taps.length-1][0]+.32;
+  if(t<first||t>last){el.style.opacity=0;rp.style.opacity=0;return}
+  let x,y; const i=taps.findIndex(tp=>t<tp[0]);
+  if(i===-1){x=taps[taps.length-1][1];y=taps[taps.length-1][2]}
+  else{const [tn,xn,yn]=taps[i]; let xp,yp,t0; if(i===0){xp=xn+150;yp=yn+210;t0=first}else{[t0,xp,yp]=taps[i-1];t0+=.1}
+    const q=eio(cl((t-t0)/Math.max(.2,tn-.08-t0))); x=xp+(xn-xp)*q; y=yp+(yn-yp)*q}
+  let s=1, rip=-1; for(const [tt] of taps){const d=t-tt; s=Math.min(s,1-.24*Math.max(0,1-Math.abs(d)/.13)); if(d>=0&&d<.5) rip=d/.5}
+  el.style.opacity=Math.min(cl((t-first)/.2),cl((last-t)/.25)); el.style.transform=`translate(${x-36}px,${y-36}px) scale(${s})`;
+  if(rip>=0){rp.style.opacity=(1-rip)*.9; rp.style.transform=`translate(${x-36}px,${y-36}px) scale(${1+rip*1.7})`} else rp.style.opacity=0 }
+const R=(ax,ay)=>[ax+AX,ay+AY];   // đổi toạ độ trong app -> màn hình
+const S={};
+// ================= 1. Một agent làm tất cả (3.6 s)
+S['1']={cap:['Một agent làm tất cả','Tự đăng bài','theo lịch mỗi ngày'], build(){
+  const it=[['post','Đăng bài','theo lịch mỗi ngày'],['image','Làm ảnh','ảnh chế từ mặt bạn'],['chat','Bình luận nhóm','kèm banner']];
+  let h=app(760,'Tự động');
+  it.forEach(([i,a,b],j)=>{h+=`<div class="card" style="left:34px;top:${140+j*180}px;width:932px;height:150px"><div class="row"><div class="ic">${ic(i)}</div>
+    <div style="flex:1"><div class="ttl">${a}</div><div class="sub">${b}</div></div><span class="chip g" id="st${j}" style="opacity:0">● Đang chạy</span><div class="tg" id="tg${j}"><i></i></div></div></div>`});
+  h+=`<div class="toast" id="ok1" style="top:668px;margin-left:-260px;width:520px;justify-content:center">${ic('check',30)} Phòng Agent đang tự làm</div></div>`; return h},
+ run(t){ [0.45,0.85,1.25].forEach((tt,j)=>{toggle('tg'+j,t,tt+.03); E('st'+j).style.opacity=cl((t-tt-.06)/.15)}); pop('ok1',t,1.6,.25,'up');
+   tapper(t,[[0.45,...R(886,215)],[0.85,...R(886,395)],[1.25,...R(886,575)]]) }};
+// ================= 2. Kho video -> tự lên Reel (6.1 s)
+S['2']={cap:['Đăng bài dạng 1','Video bạn','đã quay sẵn → tự lên Reel'], build(){
+  let h=app(900,'Kho video');
+  h+=`<div class="abs" style="left:34px;top:134px"><div class="ttl">Kho video</div><div class="sub">Video bạn đã quay sẵn</div></div>`;
+  h+=`<div class="btn" id="add" style="left:666px;top:136px;width:266px;height:76px">${ic('plus',34,'#fff')} Thêm video</div>`;
+  const cards=[['face4','Video giới thiệu 1','v0'],['face5','Video giới thiệu 2','v1'],['face6','Video giới thiệu 3','v2']];
+  cards.forEach(([f,l,id],j)=>{ const x=34+j*318;
+    if(j===2) h+=`<div class="slot" style="left:${x}px;top:250px;width:296px;height:460px">+</div>`;
+    h+=`<div class="card" id="${id}" style="left:${x}px;top:250px;width:296px;height:460px;overflow:hidden"><div style="position:relative;height:330px">
+      <img src="../p12/assets/${f}.png" style="width:100%;height:100%;object-fit:cover;display:block">
+      <div style="position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;stroke:#0F172A;fill:#0F172A">${ic('play',34,'#0F172A')}</div></div>
+      <div style="padding:14px 18px"><div style="font-size:26px;font-weight:700">${l}</div><div style="margin-top:10px"><span id="c${id}" class="chip n"></span></div></div></div>`});
+  h+=`<div class="toast" id="ok2" style="top:770px;margin-left:-250px;width:500px;justify-content:center">${ic('check',30)} Tự lên Reel đúng giờ</div></div>`; return h},
+ run(t){ chipSet('cv0',t,[[0,'g','✓ Đã lên Reel 09:00']]); chipSet('cv1',t,[[0,'o','Hẹn Reel 13:00'],[3.85,'g','✓ Đã lên Reel 13:00']]);
+   chipSet('cv2',t,[[0,'n','Mới thêm'],[1.5,'o','Hẹn Reel 19:00']]); pop('v2',t,0.6,.3); pop('ok2',t,4.05,.25,'up');
+   tapper(t,[[0.45,...R(799,174)]]) }};
+// ================= 3. Ra lệnh theo chủ đề -> các agent nhận việc (5.9 s)
+S['3']={cap:['Các agent nhận việc','Ý tưởng → Ảnh → Tút','theo chủ đề bạn muốn'], build(){
+  const ag=[['#F97316','bulb','Biên tập tin','Ý tưởng'],['#EC4899','image','Thiết kế ảnh','Ảnh'],['#8B5CF6','pen','Người viết','Tút']];
+  let h=app(980,'Phòng');
+  ag.forEach(([c,i,n,w],j)=>{h+=`<div class="card" style="left:34px;top:${136+j*150}px;width:932px;height:130px"><div class="row">
+    <div style="width:76px;height:76px;border-radius:50%;background:${c};display:flex;align-items:center;justify-content:center">${ic(i,38,'#fff')}</div>
+    <div style="flex:1"><div class="ttl" style="font-size:31px">${n}</div><div class="sub">Nhận việc: <b style="color:#0F172A">${w}</b></div></div><span class="chip n" id="a${j}"></span></div></div>`});
+  h+=`<div class="abs" id="bub" style="right:34px;top:600px;max-width:700px;background:#2563EB;color:#fff;font-size:28px;font-weight:600;padding:18px 26px;border-radius:28px 28px 8px 28px">Chủ đề: trợ lý AI tự làm việc lặt vặt</div>`;
+  h+=`<div class="toast" id="ok3" style="top:720px;margin-left:-250px;width:500px;justify-content:center">${ic('check',30)} Bài đăng đã sẵn sàng</div>`;
+  h+=`<div class="card" style="left:34px;top:846px;width:712px;height:96px;display:flex;align-items:center;padding:0 26px;font-size:28px;font-weight:500"><span id="typ" style="color:#0F172A"></span></div>`;
+  h+=`<div class="btn" style="left:766px;top:846px;width:166px;height:96px">${ic('send',34,'#fff')} Gửi</div></div>`; return h},
+ run(t){ const s='Chủ đề: trợ lý AI tự làm việc lặt vặt'; const n=Math.round(cl((t-.05)/.8)*s.length);
+   E('typ').innerHTML = t<1.05? (n? s.slice(0,n)+(n<s.length?'<span style="color:#2563EB">|</span>':'') : '<span style="color:#94A3B8">Nhắn lệnh cho phòng agent…</span>') : '<span style="color:#94A3B8">Nhắn lệnh cho phòng agent…</span>';
+   pop('bub',t,1.08,.25,'up');
+   [[1.15,1.75],[1.75,2.45],[2.45,3.15]].forEach(([b,g],j)=>chipSet('a'+j,t,[[0,'n','Chờ việc'],[b,'b','Đang làm…'],[g,'g','✓ Xong']]));
+   pop('ok3',t,3.35,.25,'up'); tapper(t,[[0.98,...R(849,894)]]) }};
+// ================= 4. Ảnh mặt -> AI phân tích -> ảnh chế (14 s)
+S['4']={cap:['Ảnh chế từ mặt bạn','Chỉ cần chụp','5–6 góc mặt'], build(){
+  let h=app(980,'Ảnh chế');
+  h+=`<div class="abs" id="t4" style="left:34px;top:130px;right:34px;display:flex;align-items:center"><div class="ttl">Ảnh mặt của bạn</div><span class="chip b" id="cnt" style="margin-left:auto"></span></div>`;
+  for(let j=0;j<6;j++){const x=34+(j%3)*319, y=210+Math.floor(j/3)*310;
+    h+=`<div class="slot" id="sl${j}" style="left:${x}px;top:${y}px">+<img id="im${j}" src="../p12/assets/face${j+1}.png" style="opacity:0">
+      <div id="sc${j}" style="position:absolute;left:0;right:0;height:6px;background:#E8C547;box-shadow:0 0 16px #E8C547;opacity:0"></div></div>`}
+  h+=`<div class="btn" id="up" style="left:34px;top:850px;width:440px;height:92px;background:#fff;color:#1D4ED8;border:3px solid #BFDBFE;box-shadow:none">${ic('plus',34,'#1D4ED8')} Tải ảnh lên</div>`;
+  h+=`<div class="btn off" id="mk" style="left:492px;top:850px;width:440px;height:92px">${ic('spark',34,'#fff')} Tạo ảnh chế</div>`;
+  h+=`<div class="card" id="prog" style="left:34px;top:850px;width:898px;height:92px;padding:0 28px;display:flex;align-items:center;gap:20px;opacity:0">
+     <div style="font-size:27px;font-weight:600;white-space:nowrap">AI đang phân tích khuôn mặt…</div><div style="flex:1;height:16px;border-radius:8px;background:#E2E8F0;overflow:hidden"><div id="pb" style="height:100%;width:0;background:#2563EB"></div></div><b id="pc" style="font-size:27px;width:70px;text-align:right">0%</b></div>`;
+  h+=`<div class="abs" id="res" style="left:236px;top:130px;width:528px;opacity:0"><img src="assets/user_photo.png" style="width:528px;height:700px;object-fit:cover;object-position:50% 30%;border-radius:26px;display:block;box-shadow:0 20px 44px rgba(15,23,42,.25)"></div>`;
+  h+=`<div class="toast" id="ok4" style="top:840px;margin-left:-300px;width:600px;justify-content:center;background:#15803D">${ic('check',30)} Ảnh chế từ chính mặt bạn</div></div>`; return h},
+ run(t){ let k=0; for(let j=0;j<6;j++){const t0=1.75+j*.2; const q=cl((t-t0)/.2); if(q>0)k=j+1; E('im'+j).style.opacity=q; E('sl'+j).style.borderColor=q>0?'transparent':'#CBD5E1';
+     const sc=E('sc'+j); if(t>=4.75&&t<8.7){sc.style.opacity=1; sc.style.top=(((t-4.75)*1.1+j*.15)%1*100)+'%'} else sc.style.opacity=0 }
+   E('cnt').textContent=k+'/6 ảnh'; E('cnt').className='chip '+(k===6?'g':'b');
+   E('mk').className='btn'+(k===6?'':' off');
+   const ph=t>=4.65; E('up').style.opacity=ph?0:1; E('mk').style.opacity=ph?0:1; E('prog').style.opacity=ph&&t<9.2?1:0;
+   const pr=eio(cl((t-4.75)/3.9)); E('pb').style.width=(pr*100)+'%'; E('pc').textContent=Math.round(pr*100)+'%';
+   const r=cl((t-9.15)/.3); for(let j=0;j<6;j++) E('sl'+j).style.opacity=1-r; E('t4').style.opacity=1-r;
+   pop('res',t,9.25,.35); pop('ok4',t,10.3,.25,'up');
+   tapper(t,[[1.5,...R(254,896)],[4.55,...R(712,896)]]) }};
+// ================= 5. Cài đặt: đăng mỗi bao nhiêu giờ (3.8 s)
+S['5']={cap:['Cài đặt','Đăng bao nhiêu bài','tuỳ bạn chọn'], build(){
+  let h=app(830,'Cài đặt');
+  h+=`<div class="card" style="left:34px;top:134px;width:932px;height:580px"></div>`;
+  h+=`<div class="abs" style="left:74px;top:164px"><div class="ttl">Đăng bài</div></div>`;
+  h+=`<div class="abs sub" style="left:74px;top:236px;font-size:27px">Đăng mỗi</div>`;
+  h+=`<div class="seg" style="left:64px;top:290px;width:872px;height:96px"><span id="selb" style="position:absolute;top:8px;left:8px;width:214px;height:80px;border-radius:16px;background:#2563EB;box-shadow:0 8px 18px rgba(37,99,235,.3)"></span>`+
+     ['2 giờ','3 giờ','4 giờ','6 giờ'].map((v,j)=>`<div id="sg${j}">${v}</div>`).join('')+`</div>`;
+  h+=`<div class="abs sub" style="left:74px;top:420px;font-size:27px">Khung giờ</div>`;
+  h+=`<div class="abs" style="left:64px;top:470px;display:flex;align-items:center;gap:18px"><span class="chip n" style="font-size:32px;padding:12px 24px;color:#0F172A">07:00</span>
+      <span style="font-size:34px;color:#94A3B8">→</span><span class="chip n" style="font-size:32px;padding:12px 24px;color:#0F172A">22:00</span></div>`;
+  h+=`<div class="btn" style="left:696px;top:590px;width:240px;height:90px">Lưu lại</div>`;
+  h+=`<div class="toast" id="ok5" style="top:734px;margin-left:-280px;width:560px;justify-content:center">${ic('check',30)} Đã lưu · máy tự áp dụng</div></div>`; return h},
+ run(t){ const q=eio(cl((t-.72)/.22)); const x=8+214*(2-2*q); E('selb').style.left=x+'px';
+   for(let j=0;j<4;j++) E('sg'+j).style.color = (j===(q>.5?0:2))?'#fff':'#475569';
+   pop('ok5',t,1.6,.25,'up'); tapper(t,[[0.7,...R(179,338)],[1.45,...R(816,635)]]) }};
+// ================= 6. Lịch đăng 7h -> 22h, 2 tiếng 1 bài (7.2 s)
+S['6']={cap:['Như em đang cài','7h sáng → 22h tối','2 tiếng 1 bài'], build(){
+  const L=[['07:00','b','Tin AI'],['09:00','o','Reel'],['11:00','p','Ảnh chế'],['13:00','o','Reel'],['15:00','b','Tin AI'],['17:00','p','Ảnh chế'],['19:00','o','Reel'],['21:00','p','Ảnh chế']];
+  let h=app(980,'Lịch đăng');
+  h+=`<div class="abs" style="left:34px;top:128px"><div class="ttl">Lịch đăng hôm nay</div><div class="sub">07:00 → 22:00 · mỗi 2 giờ 1 bài</div></div>`;
+  L.forEach(([tm,c,k],j)=>{h+=`<div class="card" id="r${j}" style="left:34px;top:${236+j*90}px;width:932px;height:78px"><div class="row" style="gap:24px">
+     <b style="font-size:32px;width:110px">${tm}</b><span class="chip ${c}">${k}</span><span class="chip g" style="margin-left:auto">✓ Đã lên lịch</span></div></div>`}); return h+'</div>'},
+ run(t){ for(let j=0;j<8;j++){ pop('r'+j,t,.25+j*.16,.22,'down'); E('r'+j).style.boxShadow=''; }
+   const ring=(j,t0,t1)=>{ if(t>=t0&&t<t1){ const a=Math.min(cl((t-t0)/.15),cl((t1-t)/.2)); E('r'+j).style.boxShadow=`0 0 0 ${5*a}px #E8C547`; } };
+   ring(0,2.75,4.0); ring(7,4.35,5.3); for(let j=0;j<8;j++) ring(j,6.05+j*.06,7.3); tapper(t,[]) }};
+// ================= 7. Săn bài nhóm: tìm đúng bài (4 s)
+S['7']={cap:['Săn bài nhóm','Tự tìm đúng bài','mỗi giờ quét nhóm'], build(){
+  let h=app(900,'Săn bài nhóm');
+  h+=`<div class="abs" style="left:34px;top:130px;right:34px;display:flex;align-items:center;gap:20px"><div class="ic">${ic('users')}</div><div style="flex:1"><div class="ttl">Hội nhóm</div><div class="sub">AI đọc từng bài trong nhóm</div></div></div>`;
+  h+=`<div class="btn" style="left:712px;top:140px;width:220px;height:76px">${ic('search',32,'#fff')} Quét</div>`;
+  for(let j=0;j<5;j++){ const w=[[62,40],[48,56],[0,0],[56,34],[44,50]][j];
+    h+=`<div class="card" id="p${j}" style="left:34px;top:${260+j*118}px;width:932px;height:104px"><div class="row"><div style="width:58px;height:58px;border-radius:50%;background:#E2E8F0;flex:none"></div>`+
+      (j===2? `<div style="flex:1" id="p2t"><div class="sk" style="width:58%"></div><div class="sk" style="width:36%;margin-top:12px;opacity:.6"></div></div><div id="p2r" style="flex:1;display:none"><div style="font-size:30px;font-weight:700">Bài khách đang tìm</div><div class="sub" style="margin-top:2px">Đúng chủ đề của bạn</div></div><span class="chip g" id="p2c" style="opacity:0">✓ Tìm thấy</span>`
+             : `<div style="flex:1"><div class="sk" style="width:${w[0]}%"></div><div class="sk" style="width:${w[1]}%;margin-top:12px;opacity:.6"></div></div>`)+`</div></div>`}
+  h+=`<div class="abs" id="scan" style="left:34px;width:932px;height:104px;border-radius:26px;background:rgba(37,99,235,.10);border:3px solid rgba(37,99,235,.55);box-sizing:border-box;opacity:0"></div></div>`; return h},
+ run(t){ const s=E('scan'); if(t>=.5&&t<1.95){const q=(t-.5)/1.45; s.style.opacity=1; s.style.top=(260+q*4*118)+'px'} else s.style.opacity=0;
+   const f=t>=1.95; const c=E('p2'); c.style.border=f?'4px solid #E8C547':''; c.style.background=f?'#FFFBEB':'#fff';
+   E('p2t').style.display=f?'none':'block'; E('p2r').style.display=f?'block':'none'; E('p2c').style.opacity=cl((t-2.0)/.15);
+   c.style.transform=f&&t<2.3?`scale(${1+.03*Math.sin(cl((t-1.95)/.35)*Math.PI)})`:'none';
+   for(let j of [0,1,3,4]) E('p'+j).style.opacity=f?.55:1;
+   tapper(t,[[0.32,...R(822,178)]]) }};
+// ================= 8. Kết quả: đã bình luận 5 bài khách (3.1 s) — số liệu từ ảnh thật
+S['8']={cap:['Hôm nay 07:21 → 11:21','5 khách','trong 4 tiếng'], build(){
+  let h=app(900,'Bình luận');
+  h+=`<div class="card" style="left:34px;top:130px;width:932px;height:140px;padding:26px 30px"><div style="display:flex;align-items:center"><div class="ttl" style="font-size:31px">Bình luận nhóm hôm nay</div>
+      <b id="n8" style="margin-left:auto;font-size:38px">0/10</b></div><div style="height:16px;border-radius:8px;background:#E2E8F0;margin-top:22px;overflow:hidden"><div id="b8" style="height:100%;width:0;background:#2563EB"></div></div></div>`;
+  h+=`<div class="abs" style="left:34px;top:300px;display:flex;align-items:center;gap:14px"><div class="ttl" style="font-size:30px">Đã bình luận vào nhóm</div><span class="chip b" id="k8">0</span></div>`;
+  ['11:21','09:20','07:28','07:24','07:21'].forEach((tm,j)=>{h+=`<div class="card" id="q${j}" style="left:34px;top:${370+j*100}px;width:932px;height:86px"><div class="row" style="gap:24px">
+     <span style="font-size:28px;font-weight:600;color:#64748B;width:90px">${tm}</span><b style="font-size:29px;flex:1">Bài của khách trong nhóm</b><span class="chip n">kèm banner</span>
+     <span style="stroke:#16A34A">${ic('check',34,'#16A34A')}</span></div></div>`}); return h+'</div>'},
+ run(t){ let k=0; for(let j=0;j<5;j++){ if(t>=.2+j*.16) k=j+1; pop('q'+j,t,.2+(4-j)*.16,.22,'down')}
+   E('n8').textContent=k+'/10'; E('k8').textContent=k; E('b8').style.width=(k*10)+'%'; tapper(t,[]) }};
+
+// ---- dựng
+const sc=S[SC]; E('stage').innerHTML=sc.build();
+if(MOCK){ E('mock').innerHTML=`<img src="bg_blur.png" class="abs" style="left:0;top:0;width:1080px;height:1920px"><img src="../p3/assets2/grad_light.png" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+   <img src="../p13/face_rgba.png" class="abs" style="left:-40px;top:900px;width:497px;height:883px">`;
+  const [lb,l1,l2]=sc.cap; E('capl').innerHTML=`<div class="ntag">Phòng Agent · <b>Miễn phí</b></div><div class="nchip">Minh họa</div><div class="nm1"><div class="vb"></div><div><div class="lb">${lb}</div><div class="tt">${l1}${l2?'<br><span class="y">'+l2+'</span>':''}</div></div></div>` }
+sc.run(T);
+</script></body></html>
