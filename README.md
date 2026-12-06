@@ -18,7 +18,7 @@ Hướng dẫn đầy đủ cho Claude nằm trong [SKILL.md](SKILL.md).
 
 ## Cài đặt (dán cho Claude Code trên máy mới)
 ```bash
-git clone <địa-chỉ-repo> ~/.claude/skills/hieulab3-video-edit
+git clone https://github.com/H-Veltrix/hieulab3-video-edit.git ~/.claude/skills/hieulab3-video-edit
 bash ~/.claude/skills/hieulab3-video-edit/setup.sh
 ```
 `setup.sh` làm các việc sau:
